@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://campusconnect-backend.onrender.com/api/:path*"
+      "destination": "https://campusconnect-backend-k0lf.onrender.com/api/:path*"
     }
   ]
 }
