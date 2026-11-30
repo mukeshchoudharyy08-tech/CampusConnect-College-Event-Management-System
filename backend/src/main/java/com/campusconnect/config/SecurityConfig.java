@@ -60,6 +60,7 @@ public class SecurityConfig {
                             res.getWriter().write("{\"status\":403,\"message\":\"Access denied. Insufficient permissions.\"}");
                         }))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/views/**", "/favicon.ico", "/error").permitAll()
                         .requestMatchers("/api/health", "/api/public/**").permitAll()
                         .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/categories/**", "/api/events", "/api/events/*", "/api/feedback/event/**").permitAll()

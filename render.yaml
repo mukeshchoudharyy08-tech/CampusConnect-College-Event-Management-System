@@ -2,7 +2,7 @@ services:
   - type: web
     name: campusconnect-backend
     runtime: docker
-    rootDir: backend
+    rootDir: .
     dockerfilePath: ./Dockerfile
     plan: free
     healthCheckPath: /api/health
@@ -20,6 +20,6 @@ services:
       - key: QR_HMAC_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://*.vercel.app,http://localhost:3000
+        value: https://*.vercel.app,https://*.onrender.com,http://localhost:3000,http://localhost:8080
       - key: SEED_ENABLED
         value: "true"
