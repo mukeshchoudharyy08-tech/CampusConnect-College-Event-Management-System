@@ -61,7 +61,7 @@ public class SecurityConfig {
                         }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/views/**", "/favicon.ico", "/error").permitAll()
-                        .requestMatchers("/api/health", "/api/public/**").permitAll()
+                        .requestMatchers("/health", "/healthz", "/api/health", "/api/public/**").permitAll()
                         .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/categories/**", "/api/events", "/api/events/*", "/api/feedback/event/**").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")

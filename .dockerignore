@@ -1,0 +1,13 @@
+.git
+.gitignore
+.DS_Store
+backend/target
+backend/data
+*.db
+*.db-wal
+*.db-shm
+*.log
+docs
+node_modules
+.venv
+phishing-awareness-reel
