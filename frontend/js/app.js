@@ -3,7 +3,9 @@
 
     var app = angular.module('campusConnectApp', ['ngRoute']);
 
-    app.constant('API_BASE', 'http://localhost:8080/api');
+    var isLocalHost = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    var defaultApiBase = window.__CC_API_BASE__ || (isLocalHost ? 'http://localhost:8080/api' : '/api');
+    app.constant('API_BASE', defaultApiBase);
 
     app.config(['$routeProvider', '$httpProvider', function ($routeProvider, $httpProvider) {
         $httpProvider.interceptors.push('AuthInterceptor');
@@ -128,11 +130,11 @@
             });
     }]);
 
-    app.factory('AuthInterceptor', ['$q', '$location', '$injector', function ($q, $location, $injector) {
+    app.factory('AuthInterceptor', ['$q', '$location', '$injector', 'API_BASE', function ($q, $location, $injector, API_BASE) {
         return {
             request: function (config) {
                 var token = localStorage.getItem('cc_token');
-                if (token && config.url.indexOf('http://localhost:8080') === 0) {
+                if (token && config.url.indexOf(API_BASE) === 0) {
                     config.headers.Authorization = 'Bearer ' + token;
                 }
                 return config;
