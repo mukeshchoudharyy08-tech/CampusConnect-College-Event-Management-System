@@ -1,0 +1,60 @@
+<div class="mb-3 no-print">
+    <a href="#!/student/registrations" class="btn btn-light btn-sm border"><i class="bi bi-arrow-left me-1"></i>Back to Registrations</a>
+</div>
+
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+<div ng-if="vm.errorMessage" class="alert alert-danger">{{vm.errorMessage}}</div>
+
+<div class="qr-ticket-card" ng-if="!vm.loading && vm.ticket">
+    <div class="qr-ticket-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+            <div class="small text-white-50 text-uppercase fw-semibold">CampusConnect Official Entry Pass</div>
+            <h3 class="fw-bold mb-1">{{vm.ticket.eventTitle}}</h3>
+            <div><i class="bi bi-calendar3 me-1"></i>{{vm.ticket.eventDate}} &bull; {{vm.ticket.startTime.substring(0,5)}} - {{vm.ticket.endTime.substring(0,5)}}</div>
+            <div><i class="bi bi-geo-alt me-1"></i>{{vm.ticket.venue}}</div>
+        </div>
+        <span class="badge bg-white text-dark fs-6 px-3 py-2">
+            {{vm.ticket.attended ? 'CHECKED IN (PRESENT)' : vm.ticket.status}}
+        </span>
+    </div>
+
+    <div class="p-4 p-md-5 text-center">
+        <div class="qr-box mb-3" ng-if="vm.ticket.qrImageBase64">
+            <img ng-src="{{vm.ticket.qrImageBase64}}" alt="QR Ticket" style="width: 240px; height: 240px;">
+        </div>
+        <div class="alert alert-warning" ng-if="vm.ticket.status === 'CANCELLED'">
+            This registration was cancelled. QR entry pass is no longer valid.
+        </div>
+
+        <div class="fw-bold fs-5 text-navy">{{vm.ticket.registrationCode}}</div>
+        <div class="text-muted small mb-4">Show this QR code at the event entrance for instant check-in</div>
+
+        <div class="row g-3 text-start bg-light p-3 rounded-4 border mb-4">
+            <div class="col-sm-6">
+                <div class="small text-muted">Attendee</div>
+                <div class="fw-bold text-navy">{{vm.ticket.studentName}}</div>
+            </div>
+            <div class="col-sm-6">
+                <div class="small text-muted">Student ID / Dept</div>
+                <div class="fw-bold text-navy">{{vm.ticket.studentRollId || 'N/A'}} &bull; {{vm.ticket.studentDepartment}}</div>
+            </div>
+            <div class="col-sm-6">
+                <div class="small text-muted">Email</div>
+                <div class="fw-semibold">{{vm.ticket.studentEmail}}</div>
+            </div>
+            <div class="col-sm-6">
+                <div class="small text-muted">Organizer</div>
+                <div class="fw-semibold">{{vm.ticket.organizerName}}</div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-2 no-print" ng-if="vm.ticket.status === 'CONFIRMED'">
+            <button class="btn btn-gradient px-4" ng-click="vm.downloadQr()">
+                <i class="bi bi-download me-1"></i>Download QR PNG
+            </button>
+            <button class="btn btn-outline-navy px-4" ng-click="vm.printTicket()">
+                <i class="bi bi-printer me-1"></i>Print Pass
+            </button>
+        </div>
+    </div>
+</div>

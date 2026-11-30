@@ -1,0 +1,122 @@
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+
+<div ng-if="!vm.loading && vm.data">
+    <!-- KPI Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl">
+            <div class="stat-card">
+                <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-mortarboard"></i></div>
+                <div>
+                    <div class="fs-4 fw-bold text-navy">{{vm.data.totalStudents}}</div>
+                    <div class="small text-muted">Total Students</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl">
+            <div class="stat-card">
+                <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-person-badge"></i></div>
+                <div>
+                    <div class="fs-4 fw-bold text-navy">{{vm.data.totalOrganizers}}</div>
+                    <div class="small text-muted">Organizers ({{vm.data.pendingOrganizers}} pending)</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl">
+            <div class="stat-card">
+                <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-calendar-event"></i></div>
+                <div>
+                    <div class="fs-4 fw-bold text-navy">{{vm.data.totalEvents}}</div>
+                    <div class="small text-muted">Total Events</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl">
+            <div class="stat-card">
+                <div class="stat-icon bg-secondary-subtle text-secondary"><i class="bi bi-ticket-perforated"></i></div>
+                <div>
+                    <div class="fs-4 fw-bold text-navy">{{vm.data.totalRegistrations}}</div>
+                    <div class="small text-muted">Registrations</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl">
+            <div class="stat-card">
+                <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-qr-code-scan"></i></div>
+                <div>
+                    <div class="fs-4 fw-bold text-navy">{{vm.data.totalAttendance}}</div>
+                    <div class="small text-muted">Total Attendance</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-warning d-flex justify-content-between align-items-center mb-4" ng-if="vm.data.pendingOrganizers > 0">
+        <div>
+            <i class="bi bi-hourglass-split me-2"></i>
+            <strong>{{vm.data.pendingOrganizers}} organizer account(s)</strong> awaiting approval.
+        </div>
+        <a href="#!/admin/users" class="btn btn-warning btn-sm fw-semibold">Review Requests</a>
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="cc-card p-4 h-100">
+                <h5 class="fw-bold text-navy mb-3">Monthly Registration Trend</h5>
+                <div style="height: 280px;"><canvas id="adminMonthlyChart"></canvas></div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="cc-card p-4 h-100">
+                <h5 class="fw-bold text-navy mb-3">Event Category Distribution</h5>
+                <div style="height: 280px;"><canvas id="adminCategoryChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Events & Activity Log -->
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="cc-card p-4 h-100">
+                <h5 class="fw-bold text-navy mb-3">Most Popular Events</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Event</th>
+                                <th>Category</th>
+                                <th>Registrations</th>
+                                <th>Attendance</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="ev in vm.data.mostPopularEvents">
+                                <td><a href="#!/events/{{ev.eventId}}" class="fw-semibold text-navy text-decoration-none">{{ev.title}}</a></td>
+                                <td class="small">{{ev.categoryName}}</td>
+                                <td>{{ev.registrations}} / {{ev.capacity}}</td>
+                                <td>{{ev.attendees}} ({{ev.attendancePercentage}}%)</td>
+                                <td><i class="bi bi-star-fill text-warning me-1"></i>{{ev.averageRating || '-'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="cc-card p-4 h-100">
+                <h5 class="fw-bold text-navy mb-3">Platform Activity Monitor</h5>
+                <div style="max-height: 320px; overflow-y: auto;">
+                    <div class="py-2 border-bottom small" ng-repeat="act in vm.data.recentActivity | limitTo:12">
+                        <div class="d-flex justify-content-between">
+                            <strong class="text-navy">{{act.actorName}}</strong>
+                            <span class="badge bg-light text-dark border">{{act.action}}</span>
+                        </div>
+                        <div class="text-muted">{{act.details}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

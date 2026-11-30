@@ -1,0 +1,171 @@
+<section class="cc-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="hero-pill mb-3">
+                    <i class="bi bi-qr-code-scan text-warning"></i>
+                    <span>Smart Campus Event & QR Attendance Platform</span>
+                </div>
+                <h1 class="display-4 fw-bold mb-3 lh-sm">
+                    Discover, Register &amp; Experience Every College Event Seamlessly
+                </h1>
+                <p class="lead text-white-50 mb-4">
+                    CampusConnect brings students, clubs, and college administrators onto one unified platform with instant QR entry passes, real-time check-ins, and verified event feedback.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#!/events" class="btn btn-gold btn-lg px-4">
+                        <i class="bi bi-calendar2-event me-2"></i>Explore Upcoming Events
+                    </a>
+                    <a ng-if="!vm.isAuthenticated()" href="#!/register" class="btn btn-outline-light btn-lg px-4 fw-semibold">
+                        Join CampusConnect
+                    </a>
+                    <a ng-if="vm.isAuthenticated()" href="#!{{vm.dashboardPath()}}" class="btn btn-light btn-lg px-4 fw-semibold text-navy">
+                        Go to My Dashboard <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-semibold"><i class="bi bi-activity me-2" style="color: #A5BCD6;"></i>Live Campus Pulse</span>
+                        <span class="badge rounded-pill px-3" style="background: #F5EFC6; color: #231815;">Active</span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
+                                <div class="fs-2 fw-bold">{{vm.stats.totalEvents || 0}}</div>
+                                <div class="small text-white-50">Campus Events</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
+                                <div class="fs-2 fw-bold">{{vm.stats.totalStudents || 0}}</div>
+                                <div class="small text-white-50">Active Students</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
+                                <div class="fs-2 fw-bold">{{vm.stats.totalRegistrations || 0}}</div>
+                                <div class="small text-white-50">QR Passes Issued</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
+                                <div class="fs-2 fw-bold">{{vm.stats.totalAttendance || 0}}</div>
+                                <div class="small text-white-50">Verified Check-ins</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="py-5 cc-band-sky">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-bold mb-1" style="color: #F5EFC6;">Explore by Category</h2>
+                <p class="mb-0" style="color: #A5BCD6;">Find clubs, hackathons, fests, sports, and academic seminars</p>
+            </div>
+            <a href="#!/events" class="btn btn-outline-light btn-sm">View All Events</a>
+        </div>
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-lg-3" ng-repeat="cat in vm.categories">
+                <a href="#!/events?categoryId={{cat.id}}" class="text-decoration-none">
+                    <div class="cc-card cc-card-hover p-3 h-100 d-flex align-items-center gap-3">
+                        <div class="stat-icon text-white" ng-style="{'background': cat.color || '#4D0E12'}">
+                            <i class="bi" ng-class="cat.icon || 'bi-tag'"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-navy">{{cat.name}}</div>
+                            <small class="text-muted">{{cat.eventCount}} event(s)</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Events -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-bold mb-1" style="color: #F5EFC6;">Upcoming Campus Events</h2>
+                <p class="mb-0" style="color: #A5BCD6;">Reserve your seat and receive your instant QR entry pass</p>
+            </div>
+            <a href="#!/events" class="btn btn-gold btn-sm px-3">Browse All <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+
+        <div ng-if="vm.loading" class="text-center py-5">
+            <div class="spinner-border text-warning" role="status"></div>
+        </div>
+
+        <div class="row g-4" ng-if="!vm.loading && vm.upcomingEvents.length">
+            <div class="col-md-6 col-lg-4" ng-repeat="ev in vm.upcomingEvents">
+                <div class="cc-card cc-card-hover h-100 d-flex flex-column">
+                    <div class="event-banner-wrap">
+                        <img ng-src="{{ev.bannerUrl}}" alt="{{ev.title}}">
+                        <span class="event-cat-badge" ng-style="{'background': ev.categoryColor || '#4D0E12'}">{{ev.categoryName}}</span>
+                        <span class="event-status-badge" style="background: #F5EFC6; color: #231815;">{{ev.availableSeats}} seats left</span>
+                    </div>
+                    <div class="p-4 flex-grow-1 d-flex flex-column">
+                        <div class="small text-primary fw-semibold mb-1">
+                            <i class="bi bi-calendar3 me-1"></i>{{ev.eventDate}} &bull; {{ev.startTime.substring(0,5)}}
+                        </div>
+                        <h5 class="fw-bold text-navy mb-2">{{ev.title}}</h5>
+                        <p class="text-muted small mb-3 flex-grow-1">{{ev.description | limitTo:110}}...</p>
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <small class="text-muted text-truncate me-2"><i class="bi bi-geo-alt me-1"></i>{{ev.venue}}</small>
+                            <a href="#!/events/{{ev.id}}" class="btn btn-outline-navy btn-sm flex-shrink-0">Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How QR Attendance Works -->
+<section class="py-5 cc-band-deep">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="color: #F5EFC6;">Zero-Friction QR Entry &amp; Analytics</h2>
+            <p style="color: #A5BCD6;">Built for high-volume college fests, workshops, and club sessions</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="cc-card p-4 h-100 text-center">
+                    <div class="stat-icon bg-primary-subtle text-primary mx-auto mb-3"><i class="bi bi-ticket-detailed"></i></div>
+                    <h5 class="fw-bold">1. Instant QR Pass</h5>
+                    <p class="text-muted small mb-0">Students register in one click and receive a cryptographically signed QR ticket ready to display or download.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="cc-card p-4 h-100 text-center">
+                    <div class="stat-icon bg-success-subtle text-success mx-auto mb-3"><i class="bi bi-qr-code-scan"></i></div>
+                    <h5 class="fw-bold">2. Verified Gate Scan</h5>
+                    <p class="text-muted small mb-0">Organizers scan passes via camera or upload, with backend validation preventing duplicate entries or forged tickets.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="cc-card p-4 h-100 text-center">
+                    <div class="stat-icon bg-warning-subtle text-warning mx-auto mb-3"><i class="bi bi-bar-chart-line"></i></div>
+                    <h5 class="fw-bold">3. Feedback &amp; Insights</h5>
+                    <p class="text-muted small mb-0">Verified attendees rate completed events while organizers and admins track turnout and engagement live.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-4 text-white-50" style="background: #231815; border-top: 2px solid #4D0E12;">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <div class="fw-semibold" style="color: #F5EFC6;">CampusConnect &copy; 2026 — College Event Management System</div>
+        <div class="small" style="color: #A5BCD6;">Spring Boot &bull; SQLite &bull; AngularJS &bull; ZXing QR</div>
+    </div>
+</footer>

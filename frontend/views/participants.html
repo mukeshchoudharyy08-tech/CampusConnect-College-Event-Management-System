@@ -1,0 +1,73 @@
+<div class="mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <a href="#!/organizer/dashboard" class="btn btn-light btn-sm border"><i class="bi bi-arrow-left me-1"></i>Back to Dashboard</a>
+    <div class="d-flex gap-2">
+        <a href="#!/organizer/scanner" class="btn btn-outline-navy btn-sm"><i class="bi bi-qr-code-scan me-1"></i>Open QR Scanner</a>
+        <button class="btn btn-gradient btn-sm" ng-click="vm.downloadCsv()"><i class="bi bi-download me-1"></i>Export CSV</button>
+    </div>
+</div>
+
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+
+<div ng-if="!vm.loading && vm.event">
+    <div class="cc-card p-4 mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+            <div>
+                <h4 class="fw-bold text-navy mb-1">{{vm.event.title}} — Participants</h4>
+                <div class="small text-muted">
+                    {{vm.event.currentRegistrations}} Registered &bull; {{vm.event.attendanceCount}} Checked In (PRESENT) &bull; {{vm.event.availableSeats}} Seats Left
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-md-8">
+                <input type="text" class="form-control" ng-model="vm.search"
+                       ng-change="vm.loadParticipants()" ng-model-options="{debounce: 250}"
+                       placeholder="Search by student name, email, roll ID, department, or code...">
+            </div>
+            <div class="col-md-4">
+                <select class="form-select" ng-model="vm.attendanceFilter" ng-change="vm.loadParticipants()">
+                    <option value="ALL">All Confirmed Participants</option>
+                    <option value="PRESENT">Marked PRESENT</option>
+                    <option value="ABSENT">Not Checked In Yet</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="cc-card p-4">
+        <div class="table-responsive">
+            <table class="table align-middle table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Code</th>
+                        <th>Student</th>
+                        <th>Roll ID &amp; Dept</th>
+                        <th>Registered At</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="p in vm.participants">
+                        <td><span class="badge bg-light text-dark border">{{p.registrationCode}}</span></td>
+                        <td>
+                            <div class="fw-semibold text-navy">{{p.studentName}}</div>
+                            <small class="text-muted">{{p.studentEmail}}</small>
+                        </td>
+                        <td class="small">{{p.studentRollId || '-'}} &bull; {{p.studentDepartment}}</td>
+                        <td class="small">{{p.registeredAt.replace('T',' ').substring(0,16)}}</td>
+                        <td>
+                            <span class="badge" ng-class="p.attended ? 'bg-success' : 'bg-secondary'">
+                                {{p.attended ? 'PRESENT' : 'PENDING CHECK-IN'}}
+                            </span>
+                            <div class="small text-muted" ng-if="p.attendedAt">{{p.attendedAt.replace('T',' ').substring(0,16)}}</div>
+                        </td>
+                    </tr>
+                    <tr ng-if="!vm.participants.length">
+                        <td colspan="5" class="text-center text-muted py-4">No matching participants found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

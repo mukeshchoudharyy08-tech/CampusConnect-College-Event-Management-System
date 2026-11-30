@@ -1,0 +1,47 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+build/
+out/
+
+# Node / Python
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+
+# IDE & Editor Temporary Files
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Database (runtime SQLite files)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Logs
+*.log
+
+# Unrelated workspace project (kept locally, excluded from CampusConnect repo)
+phishing-awareness-reel/

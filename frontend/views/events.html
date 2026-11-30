@@ -1,0 +1,95 @@
+<div class="container py-4">
+    <div class="cc-card p-4 mb-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-5">
+                <h4 class="fw-bold text-navy mb-1">Explore College Events</h4>
+                <p class="text-muted small mb-0">Search hackathons, cultural nights, workshops, and seminars</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-2">
+                    <div class="col-md-7">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" class="form-control" ng-model="vm.filters.search"
+                                   ng-change="vm.loadEvents()" ng-model-options="{debounce: 250}"
+                                   placeholder="Search by title, venue, keyword...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" ng-model="vm.filters.status" ng-change="vm.loadEvents()">
+                            <option value="PUBLISHED">Upcoming / Published</option>
+                            <option value="COMPLETED">Completed</option>
+                            <option value="ALL">All Statuses</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-light w-100 border" ng-click="vm.resetFilters()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+            <button class="btn btn-sm rounded-pill px-3"
+                    ng-class="!vm.filters.categoryId ? 'btn-gradient' : 'btn-light border'"
+                    ng-click="vm.selectCategory('')">All Categories</button>
+            <button class="btn btn-sm rounded-pill px-3" ng-repeat="cat in vm.categories"
+                    ng-class="vm.filters.categoryId == cat.id ? 'btn-gradient' : 'btn-light border'"
+                    ng-click="vm.selectCategory(cat.id)">
+                <i class="bi me-1" ng-class="cat.icon"></i>{{cat.name}}
+            </button>
+        </div>
+    </div>
+
+    <div ng-if="vm.loading" class="text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <div class="text-muted small mt-2">Loading campus events...</div>
+    </div>
+
+    <div ng-if="!vm.loading && !vm.events.length" class="cc-card p-5 text-center">
+        <i class="bi bi-calendar-x fs-1 text-muted"></i>
+        <h5 class="fw-bold mt-3">No matching events found</h5>
+        <p class="text-muted small">Try clearing your search or choosing another category.</p>
+        <button class="btn btn-outline-navy btn-sm" ng-click="vm.resetFilters()">Show All Events</button>
+    </div>
+
+    <div class="row g-4" ng-if="!vm.loading && vm.events.length">
+        <div class="col-md-6 col-xl-4" ng-repeat="ev in vm.events">
+            <div class="cc-card cc-card-hover h-100 d-flex flex-column">
+                <div class="event-banner-wrap">
+                    <img ng-src="{{ev.bannerUrl}}" alt="{{ev.title}}">
+                    <span class="event-cat-badge" ng-style="{'background': ev.categoryColor || '#4f46e5'}">{{ev.categoryName}}</span>
+                    <span class="event-status-badge"
+                          ng-class="{'bg-success text-white': ev.status==='PUBLISHED', 'bg-secondary text-white': ev.status==='COMPLETED', 'bg-warning text-dark': ev.status==='DRAFT', 'bg-danger text-white': ev.status==='CANCELLED'}">
+                        {{ev.status}}
+                    </span>
+                </div>
+                <div class="p-4 flex-grow-1 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-1 small">
+                        <span class="text-primary fw-semibold"><i class="bi bi-calendar3 me-1"></i>{{ev.eventDate}}</span>
+                        <span class="text-warning fw-semibold" ng-if="ev.feedbackCount > 0">
+                            <i class="bi bi-star-fill me-1"></i>{{ev.averageRating}} ({{ev.feedbackCount}})
+                        </span>
+                    </div>
+                    <h5 class="fw-bold text-navy mb-2">{{ev.title}}</h5>
+                    <p class="text-muted small mb-3 flex-grow-1">{{ev.description | limitTo:105}}...</p>
+
+                    <div class="small text-muted mb-3">
+                        <div><i class="bi bi-geo-alt me-1 text-primary"></i>{{ev.venue}}</div>
+                        <div><i class="bi bi-people me-1 text-primary"></i>{{ev.currentRegistrations}} / {{ev.maxCapacity}} registered ({{ev.availableSeats}} left)</div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-auto">
+                        <a href="#!/events/{{ev.id}}" class="btn btn-gradient btn-sm flex-grow-1">
+                            View Details &amp; Register
+                        </a>
+                        <a ng-if="ev.registeredByCurrentUser" href="#!/tickets/{{ev.currentUserRegistrationId}}"
+                           class="btn btn-outline-success btn-sm" title="My QR Pass">
+                            <i class="bi bi-qr-code"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

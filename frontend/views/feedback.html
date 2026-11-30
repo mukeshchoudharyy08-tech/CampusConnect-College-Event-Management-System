@@ -1,0 +1,131 @@
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+
+<!-- STUDENT FEEDBACK VIEW -->
+<div ng-if="!vm.loading && vm.isStudent">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="cc-card p-4">
+                <h4 class="fw-bold text-navy mb-1">Submit Event Feedback</h4>
+                <p class="text-muted small mb-4">Only completed events where your attendance is marked PRESENT are eligible.</p>
+
+                <div ng-if="!vm.pendingEvents.length" class="alert alert-info small mb-0">
+                    <i class="bi bi-check-circle me-1"></i>You have no pending feedback submissions right now.
+                </div>
+
+                <form ng-if="vm.pendingEvents.length" ng-submit="vm.submitFeedback()">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Select Attended Completed Event</label>
+                        <select class="form-select" ng-model="vm.form.eventId"
+                                ng-options="ev.eventId as (ev.eventTitle + ' (' + ev.eventDate + ')') for ev in vm.pendingEvents" required></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small d-block">Rating ({{vm.form.rating}} / 5 Stars)</label>
+                        <div class="star-picker text-warning d-flex gap-2">
+                            <i class="bi" ng-repeat="s in [1,2,3,4,5]"
+                               ng-class="s <= vm.form.rating ? 'bi-star-fill' : 'bi-star'"
+                               ng-click="vm.setRating(s)"></i>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Your Review &amp; Suggestions</label>
+                        <textarea class="form-control" rows="4" ng-model="vm.form.comment"
+                                  placeholder="Share what you liked or what could be improved..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient w-100" ng-disabled="vm.submitting">
+                        <span ng-if="vm.submitting" class="spinner-border spinner-border-sm me-2"></span>
+                        Submit Feedback
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="cc-card p-4">
+                <h5 class="fw-bold text-navy mb-3">My Submitted Reviews ({{vm.myFeedback.length}})</h5>
+                <div ng-if="!vm.myFeedback.length" class="text-muted small py-4 text-center">
+                    You haven't submitted any event reviews yet.
+                </div>
+                <div class="d-flex flex-column gap-3" ng-if="vm.myFeedback.length">
+                    <div class="p-3 rounded-3 bg-light border" ng-repeat="fb in vm.myFeedback">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong class="text-navy">{{fb.eventTitle}}</strong>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill" ng-repeat="n in [].constructor(fb.rating) track by $index"></i>
+                            </span>
+                        </div>
+                        <p class="small text-secondary mb-1">{{fb.comment || 'No written comment.'}}</p>
+                        <small class="text-muted">{{fb.createdAt.replace('T',' ').substring(0,16)}}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ORGANIZER / ADMIN FEEDBACK ANALYTICS VIEW -->
+<div ng-if="!vm.loading && !vm.isStudent">
+    <div class="cc-card p-4 mb-4">
+        <div class="row align-items-center g-3">
+            <div class="col-md-6">
+                <h4 class="fw-bold text-navy mb-1">Feedback &amp; Rating Analytics</h4>
+                <p class="text-muted small mb-0">Review attendee satisfaction and ratings across your events</p>
+            </div>
+            <div class="col-md-6">
+                <select class="form-select" ng-model="vm.selectedEventId"
+                        ng-options="e.id as e.title for e in vm.events"
+                        ng-change="vm.loadEventSummary()">
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4" ng-if="vm.selectedEventSummary">
+        <div class="col-lg-4">
+            <div class="cc-card p-4 text-center h-100">
+                <div class="display-4 fw-bold text-navy">{{vm.selectedEventSummary.averageRating}}</div>
+                <div class="text-warning fs-5 mb-1">
+                    <i class="bi bi-star-fill" ng-repeat="n in [1,2,3,4,5]"
+                       ng-class="{'opacity-25': n > vm.selectedEventSummary.averageRating}"></i>
+                </div>
+                <div class="small text-muted mb-4">Based on {{vm.selectedEventSummary.totalReviews}} verified review(s)</div>
+
+                <div class="text-start">
+                    <div class="d-flex align-items-center gap-2 mb-2 small" ng-repeat="star in [5,4,3,2,1]">
+                        <span style="width:42px;">{{star}} <i class="bi bi-star-fill text-warning"></i></span>
+                        <div class="progress flex-grow-1" style="height:8px;">
+                            <div class="progress-bar bg-warning"
+                                 ng-style="{'width': (vm.selectedEventSummary.totalReviews ? (vm.selectedEventSummary.ratingDistribution[star] / vm.selectedEventSummary.totalReviews * 100) : 0) + '%'}"></div>
+                        </div>
+                        <span style="width:24px;" class="text-end text-muted">{{vm.selectedEventSummary.ratingDistribution[star] || 0}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="cc-card p-4 h-100">
+                <h5 class="fw-bold text-navy mb-3">Attendee Comments</h5>
+                <div ng-if="!vm.selectedEventSummary.reviews.length" class="text-muted small py-4 text-center">
+                    No feedback submitted for this event yet.
+                </div>
+                <div class="d-flex flex-column gap-3" ng-if="vm.selectedEventSummary.reviews.length">
+                    <div class="p-3 rounded-3 bg-light border" ng-repeat="rev in vm.selectedEventSummary.reviews">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div>
+                                <strong class="text-navy">{{rev.studentName}}</strong>
+                                <small class="text-muted ms-2">{{rev.studentDepartment}}</small>
+                            </div>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill" ng-repeat="n in [].constructor(rev.rating) track by $index"></i>
+                            </span>
+                        </div>
+                        <p class="small text-secondary mb-0">{{rev.comment || 'No written comment.'}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

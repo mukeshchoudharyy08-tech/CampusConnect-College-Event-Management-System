@@ -1,0 +1,96 @@
+<div class="row g-4">
+    <!-- Left: Scanner Controls -->
+    <div class="col-lg-6">
+        <div class="cc-card p-4 mb-4">
+            <h4 class="fw-bold text-navy mb-1"><i class="bi bi-qr-code-scan me-2 text-primary"></i>QR Attendance Scanner</h4>
+            <p class="text-muted small mb-3">Validate student QR passes at the event entrance using live camera, ticket PNG upload, or code entry</p>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Target Event</label>
+                <select class="form-select" ng-model="vm.selectedEventId"
+                        ng-options="e.id as (e.title + ' (' + e.eventDate + ')') for e in vm.events"
+                        ng-change="vm.loadAttendance()">
+                    <option value="">-- Any Authorized Event --</option>
+                </select>
+            </div>
+
+            <!-- Live Camera Scanner -->
+            <div class="p-3 rounded-4 bg-light border text-center mb-3">
+                <div id="qr-reader" style="width: 100%; max-width: 360px; margin: 0 auto;"></div>
+                <div id="qr-file-temp" style="display:none;"></div>
+                <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
+                    <button class="btn btn-gradient btn-sm" ng-if="!vm.cameraRunning" ng-click="vm.startCamera()">
+                        <i class="bi bi-camera-video me-1"></i>Start Camera Scanner
+                    </button>
+                    <button class="btn btn-danger btn-sm" ng-if="vm.cameraRunning" ng-click="vm.stopCamera()">
+                        <i class="bi bi-stop-circle me-1"></i>Stop Camera
+                    </button>
+                    <label class="btn btn-outline-navy btn-sm mb-0" style="cursor:pointer;">
+                        <i class="bi bi-image me-1"></i>Scan QR Image (PNG/JPG)
+                        <input type="file" accept="image/*" hidden onchange="angular.element(this).scope().vm.scanUploadedFile(this)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Manual Code / Token Input -->
+            <form ng-submit="vm.submitManual()">
+                <label class="form-label fw-semibold small">Manual QR Token or Registration Code</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" ng-model="vm.manualCode"
+                           placeholder="e.g. CC-E1-AB12CD34 or CC1:...">
+                    <button class="btn btn-gradient" type="submit" ng-disabled="vm.scanning || !vm.manualCode">
+                        Verify &amp; Mark PRESENT
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Right: Verification Result & Live Check-in Log -->
+    <div class="col-lg-6">
+        <!-- Result Card -->
+        <div class="cc-card p-4 mb-4 border-2"
+             ng-if="vm.scanResult"
+             ng-class="{'border-success bg-success-subtle': vm.scanResult.result==='PRESENT', 'border-warning bg-warning-subtle': vm.scanResult.result==='DUPLICATE_ENTRY', 'border-danger bg-danger-subtle': vm.scanResult.result==='INVALID_QR_CODE'}">
+            <div class="d-flex align-items-center gap-3 mb-2">
+                <i class="bi fs-1"
+                   ng-class="{'bi-check-circle-fill text-success': vm.scanResult.result==='PRESENT', 'bi-exclamation-triangle-fill text-warning': vm.scanResult.result==='DUPLICATE_ENTRY', 'bi-x-octagon-fill text-danger': vm.scanResult.result==='INVALID_QR_CODE'}"></i>
+                <div>
+                    <div class="fw-bold fs-5">{{vm.scanResult.result.replace('_', ' ')}}</div>
+                    <div class="small fw-semibold">{{vm.scanResult.message}}</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3 p-3 mt-3 border" ng-if="vm.scanResult.studentName">
+                <div class="row g-2 small">
+                    <div class="col-6"><span class="text-muted">Student:</span> <strong>{{vm.scanResult.studentName}}</strong></div>
+                    <div class="col-6"><span class="text-muted">Roll ID:</span> <strong>{{vm.scanResult.studentRollId || 'N/A'}}</strong></div>
+                    <div class="col-6"><span class="text-muted">Department:</span> {{vm.scanResult.studentDepartment}}</div>
+                    <div class="col-6"><span class="text-muted">Code:</span> {{vm.scanResult.registrationCode}}</div>
+                    <div class="col-12"><span class="text-muted">Event:</span> {{vm.scanResult.eventTitle}}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checked-in List -->
+        <div class="cc-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-navy mb-0">Checked-In Attendees ({{vm.attendanceList.length}})</h5>
+                <button class="btn btn-light btn-sm border" ng-click="vm.loadAttendance()"><i class="bi bi-arrow-clockwise"></i></button>
+            </div>
+            <div ng-if="!vm.attendanceList.length" class="text-muted small text-center py-4">
+                No attendees scanned yet for this event.
+            </div>
+            <div class="d-flex flex-column gap-2" style="max-height: 360px; overflow-y: auto;" ng-if="vm.attendanceList.length">
+                <div class="p-2 px-3 rounded-3 bg-light border d-flex justify-content-between align-items-center"
+                     ng-repeat="a in vm.attendanceList">
+                    <div>
+                        <div class="fw-semibold text-navy">{{a.studentName}} <span class="text-muted small">({{a.studentRollId}})</span></div>
+                        <small class="text-muted">{{a.registrationCode}} &bull; {{a.scannedAt.replace('T',' ').substring(0,16)}}</small>
+                    </div>
+                    <span class="badge bg-success">PRESENT</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

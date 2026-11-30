@@ -1,0 +1,100 @@
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+<div ng-if="vm.errorMessage" class="alert alert-danger">{{vm.errorMessage}}</div>
+
+<div ng-if="!vm.loading && vm.data">
+    <!-- KPI Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-ticket-perforated"></i></div>
+                <div>
+                    <div class="fs-3 fw-bold text-navy">{{vm.data.totalRegisteredEvents}}</div>
+                    <div class="small text-muted">Total Registered</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-calendar-check"></i></div>
+                <div>
+                    <div class="fs-3 fw-bold text-navy">{{vm.data.upcomingEventsCount}}</div>
+                    <div class="small text-muted">Upcoming Events</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-person-check"></i></div>
+                <div>
+                    <div class="fs-3 fw-bold text-navy">{{vm.data.attendedEventsCount}}</div>
+                    <div class="small text-muted">Attended Events</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-star-half"></i></div>
+                <div>
+                    <div class="fs-3 fw-bold text-navy">{{vm.data.pendingFeedbackCount}}</div>
+                    <div class="small text-muted">Pending Feedback</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- My QR Tickets -->
+        <div class="col-lg-7">
+            <div class="cc-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-navy mb-0">My Upcoming QR Tickets</h5>
+                    <a href="#!/student/registrations" class="btn btn-outline-navy btn-sm">All Registrations</a>
+                </div>
+                <div ng-if="!vm.data.upcomingTickets.length" class="text-center py-4 text-muted">
+                    <i class="bi bi-ticket fs-2 d-block mb-2"></i>
+                    No upcoming event tickets yet. <a href="#!/events">Explore events!</a>
+                </div>
+                <div class="d-flex flex-column gap-3" ng-if="vm.data.upcomingTickets.length">
+                    <div class="p-3 rounded-3 border bg-light d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3"
+                         ng-repeat="t in vm.data.upcomingTickets">
+                        <div>
+                            <div class="fw-bold text-navy">{{t.eventTitle}}</div>
+                            <div class="small text-muted">{{t.eventDate}} &bull; {{t.startTime.substring(0,5)}} &bull; {{t.venue}}</div>
+                            <span class="badge bg-primary-subtle text-primary mt-1">{{t.registrationCode}}</span>
+                        </div>
+                        <a href="#!/tickets/{{t.id}}" class="btn btn-gradient btn-sm flex-shrink-0">
+                            <i class="bi bi-qr-code me-1"></i>Show QR Pass
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Feedback & Recent Activity -->
+        <div class="col-lg-5">
+            <div class="cc-card p-4 mb-4" ng-if="vm.data.pendingFeedbackEvents.length">
+                <h5 class="fw-bold text-navy mb-3"><i class="bi bi-star text-warning me-2"></i>Pending Feedback</h5>
+                <div class="d-flex justify-content-between align-items-center p-3 rounded-3 bg-warning-subtle mb-2"
+                     ng-repeat="pf in vm.data.pendingFeedbackEvents">
+                    <div>
+                        <div class="fw-semibold text-navy">{{pf.eventTitle}}</div>
+                        <small class="text-muted">Attended on {{pf.eventDate}}</small>
+                    </div>
+                    <a href="#!/feedback" class="btn btn-warning btn-sm fw-semibold">Rate Now</a>
+                </div>
+            </div>
+
+            <div class="cc-card p-4">
+                <h5 class="fw-bold text-navy mb-3">Recent Activity</h5>
+                <div ng-if="!vm.data.recentActivity.length" class="text-muted small">No recent activity yet.</div>
+                <div class="d-flex gap-3 py-2 border-bottom" ng-repeat="act in vm.data.recentActivity | limitTo:6">
+                    <i class="bi bi-dot fs-3 text-primary lh-1"></i>
+                    <div>
+                        <div class="small fw-semibold text-navy">{{act.details}}</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">{{act.createdAt.replace('T',' ').substring(0,16)}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

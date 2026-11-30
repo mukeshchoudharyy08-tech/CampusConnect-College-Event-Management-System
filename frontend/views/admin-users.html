@@ -1,0 +1,89 @@
+<div class="cc-card p-4 mb-4">
+    <div class="row g-3 align-items-center">
+        <div class="col-lg-4">
+            <h4 class="fw-bold text-navy mb-1">User &amp; Organizer Management</h4>
+            <p class="text-muted small mb-0">Approve organizer accounts and manage student access</p>
+        </div>
+        <div class="col-lg-8">
+            <div class="row g-2">
+                <div class="col-md-5">
+                    <input type="text" class="form-control" ng-model="vm.filters.search"
+                           ng-change="vm.load()" ng-model-options="{debounce: 250}"
+                           placeholder="Search name, email, department...">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" ng-model="vm.filters.role" ng-change="vm.load()">
+                        <option value="">All Roles</option>
+                        <option value="STUDENT">Student</option>
+                        <option value="ORGANIZER">Organizer</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select" ng-model="vm.filters.status" ng-change="vm.load()">
+                        <option value="">All Statuses</option>
+                        <option value="PENDING">Pending Approval</option>
+                        <option value="ACTIVE">Active</option>
+                        <option value="REJECTED">Rejected</option>
+                        <option value="SUSPENDED">Suspended</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+
+<div class="cc-card p-4" ng-if="!vm.loading">
+    <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Dept / Org</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="u in vm.users">
+                    <td>
+                        <div class="fw-semibold text-navy">{{u.fullName}}</div>
+                        <small class="text-muted">{{u.email}}</small>
+                    </td>
+                    <td><span class="badge bg-primary-subtle text-primary">{{u.role}}</span></td>
+                    <td class="small">
+                        <div>{{u.department || '-'}}</div>
+                        <div class="text-muted" ng-if="u.organizationName">{{u.organizationName}}</div>
+                        <div class="text-muted" ng-if="u.studentId">ID: {{u.studentId}}</div>
+                    </td>
+                    <td>
+                        <span class="badge"
+                              ng-class="{'bg-success': u.status==='ACTIVE', 'bg-warning text-dark': u.status==='PENDING', 'bg-danger': u.status==='REJECTED' || u.status==='SUSPENDED'}">
+                            {{u.status}}
+                        </span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <button ng-if="u.status==='PENDING'" class="btn btn-success btn-sm" ng-click="vm.setStatus(u, 'ACTIVE')">
+                            <i class="bi bi-check-lg me-1"></i>Approve
+                        </button>
+                        <button ng-if="u.status==='PENDING'" class="btn btn-outline-danger btn-sm" ng-click="vm.setStatus(u, 'REJECTED')">
+                            Reject
+                        </button>
+                        <button ng-if="u.status==='ACTIVE' && u.role!=='ADMIN'" class="btn btn-outline-warning btn-sm" ng-click="vm.setStatus(u, 'SUSPENDED')">
+                            Suspend
+                        </button>
+                        <button ng-if="u.status==='SUSPENDED' || u.status==='REJECTED'" class="btn btn-outline-success btn-sm" ng-click="vm.setStatus(u, 'ACTIVE')">
+                            Activate
+                        </button>
+                    </td>
+                </tr>
+                <tr ng-if="!vm.users.length">
+                    <td colspan="5" class="text-center text-muted py-4">No matching users found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

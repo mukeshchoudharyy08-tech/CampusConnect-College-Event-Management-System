@@ -1,0 +1,56 @@
+<div class="cc-card p-4 mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h4 class="fw-bold text-navy mb-1">My Event Registrations</h4>
+            <p class="text-muted small mb-0">Access your QR entry tickets, attendance status, and feedback links</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-sm" ng-class="vm.activeTab==='ALL' ? 'btn-gradient' : 'btn-outline-secondary'" ng-click="vm.activeTab='ALL'">All</button>
+            <button class="btn btn-sm" ng-class="vm.activeTab==='UPCOMING' ? 'btn-gradient' : 'btn-outline-secondary'" ng-click="vm.activeTab='UPCOMING'">Upcoming</button>
+            <button class="btn btn-sm" ng-class="vm.activeTab==='ATTENDED' ? 'btn-gradient' : 'btn-outline-secondary'" ng-click="vm.activeTab='ATTENDED'">Attended</button>
+            <button class="btn btn-sm" ng-class="vm.activeTab==='CANCELLED' ? 'btn-gradient' : 'btn-outline-secondary'" ng-click="vm.activeTab='CANCELLED'">Cancelled</button>
+        </div>
+    </div>
+</div>
+
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+
+<div ng-if="!vm.loading && !vm.filteredRegistrations().length" class="cc-card p-5 text-center">
+    <i class="bi bi-ticket-perforated fs-1 text-muted"></i>
+    <h5 class="fw-bold mt-3">No registrations in this tab</h5>
+    <a href="#!/events" class="btn btn-gradient btn-sm mt-2">Browse Upcoming Events</a>
+</div>
+
+<div class="row g-4" ng-if="!vm.loading && vm.filteredRegistrations().length">
+    <div class="col-md-6 col-xl-4" ng-repeat="r in vm.filteredRegistrations()">
+        <div class="cc-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge bg-primary-subtle text-primary">{{r.categoryName}}</span>
+                <span class="badge"
+                      ng-class="{'bg-success': r.attended, 'bg-info text-dark': !r.attended && r.status==='CONFIRMED', 'bg-danger': r.status==='CANCELLED'}">
+                    {{r.attended ? 'PRESENT' : r.status}}
+                </span>
+            </div>
+            <h5 class="fw-bold text-navy mb-1">{{r.eventTitle}}</h5>
+            <div class="small text-muted mb-3">
+                <div><i class="bi bi-calendar3 me-1"></i>{{r.eventDate}} &bull; {{r.startTime.substring(0,5)}}</div>
+                <div><i class="bi bi-geo-alt me-1"></i>{{r.venue}}</div>
+                <div><i class="bi bi-upc-scan me-1"></i>Code: <strong>{{r.registrationCode}}</strong></div>
+            </div>
+
+            <div class="d-flex gap-2 mt-auto flex-wrap">
+                <a ng-if="r.status==='CONFIRMED'" href="#!/tickets/{{r.id}}" class="btn btn-gradient btn-sm flex-grow-1">
+                    <i class="bi bi-qr-code me-1"></i>QR Ticket
+                </a>
+                <a ng-if="r.attended && r.eventStatus==='COMPLETED' && !r.feedbackSubmitted"
+                   href="#!/feedback" class="btn btn-warning btn-sm fw-semibold">
+                    <i class="bi bi-star me-1"></i>Feedback
+                </a>
+                <button ng-if="r.status==='CONFIRMED' && !r.attended"
+                        class="btn btn-outline-danger btn-sm" ng-click="vm.cancel(r)">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

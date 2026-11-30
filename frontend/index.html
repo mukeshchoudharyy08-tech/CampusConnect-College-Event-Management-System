@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="campusConnectApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect — College Event Management Platform</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body ng-controller="MainController as main">
+
+<!-- Animated Starry Night Doodles Background -->
+<div class="cc-bg-scene" aria-hidden="true">
+    <div class="cc-orb cc-orb-moon"></div>
+    <div class="cc-orb cc-orb-sky"></div>
+    <div class="cc-orb cc-orb-deep"></div>
+
+    <!-- Twinkling Stars -->
+    <svg class="cc-doodle doodle-star s1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+    <svg class="cc-doodle doodle-star s2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+    <svg class="cc-doodle doodle-star s3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+    <svg class="cc-doodle doodle-star s4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+    <svg class="cc-doodle doodle-star s5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z"/></svg>
+
+    <!-- Crescent Moon Doodle -->
+    <svg class="cc-doodle doodle-moon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M44 40A18 18 0 0 1 24 12a18 18 0 1 0 26 26 17.8 17.8 0 0 1-6 2z"/>
+    </svg>
+
+    <!-- Starry Swirl Doodles -->
+    <svg class="cc-doodle doodle-swirl sw1" viewBox="0 0 180 70" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M8 42c24-26 52-26 76 0s52 26 84-6"/>
+        <path d="M22 54c18-16 38-16 56 0s42 16 64-6" opacity="0.6"/>
+    </svg>
+    <svg class="cc-doodle doodle-swirl sw2" viewBox="0 0 180 70" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M10 35c28-24 56 20 86-4s48-20 72 8"/>
+    </svg>
+
+    <!-- Floating Campus & Event Doodles -->
+    <!-- Graduation Cap -->
+    <svg class="cc-doodle doodle-float f1" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 18l20-9 20 9-20 9-20-9z"/>
+        <path d="M12 22v10c0 4 5.4 7 12 7s12-3 12-7V22"/>
+        <path d="M40 20v12"/>
+    </svg>
+    <!-- Ticket Pass -->
+    <svg class="cc-doodle doodle-float f2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 15a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v5a4 4 0 0 0 0 8v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5a4 4 0 0 0 0-8v-5z"/>
+        <path d="M19 16v16" stroke-dasharray="3 3"/>
+    </svg>
+    <!-- Music Note -->
+    <svg class="cc-doodle doodle-float f3" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 34V12l18-4v22"/>
+        <circle cx="13" cy="35" r="5"/>
+        <circle cx="31" cy="31" r="5"/>
+    </svg>
+    <!-- Calendar -->
+    <svg class="cc-doodle doodle-float f4" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="10" width="34" height="30" rx="4"/>
+        <path d="M15 6v8M33 6v8M7 19h34"/>
+        <circle cx="24" cy="29" r="3"/>
+    </svg>
+    <!-- Paper Plane / Rocket -->
+    <svg class="cc-doodle doodle-float f5" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M42 8L6 22l14 6 6 14L42 8z"/>
+        <path d="M20 28l10-10"/>
+    </svg>
+    <!-- Trophy -->
+    <svg class="cc-doodle doodle-float f6" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 10h20v10a10 10 0 0 1-20 0V10z"/>
+        <path d="M14 13H8v4a6 6 0 0 0 6 6M34 13h6v4a6 6 0 0 1-6 6M24 30v8M16 38h16"/>
+    </svg>
+</div>
+
+<!-- Toast Notification Container -->
+<div class="toast-stack">
+    <div ng-repeat="t in main.toasts" class="cc-toast" ng-class="'cc-toast-' + t.type">
+        <i class="bi" ng-class="{'bi-check-circle-fill': t.type==='success', 'bi-exclamation-triangle-fill': t.type==='warning', 'bi-x-circle-fill': t.type==='danger', 'bi-info-circle-fill': t.type==='info'}"></i>
+        <span>{{t.message}}</span>
+    </div>
+</div>
+
+<!-- Top Navigation (Public / Auth pages or mobile toggle) -->
+<nav class="navbar navbar-expand-lg cc-navbar sticky-top" ng-if="!main.useSidebarLayout()">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#!/">
+            <span class="brand-badge"><i class="bi bi-mortarboard-fill"></i></span>
+            <span>Campus<span class="text-gradient">Connect</span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="topNav">
+            <ul class="navbar-nav me-auto ms-lg-4 gap-lg-2">
+                <li class="nav-item"><a class="nav-link" href="#!/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#!/events">Explore Events</a></li>
+                <li class="nav-item" ng-if="main.isAuthenticated()"><a class="nav-link" href="#!{{main.getDashboardPath()}}">Dashboard</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2" ng-if="!main.isAuthenticated()">
+                <a href="#!/login" class="btn btn-outline-light btn-sm px-3">Sign In</a>
+                <a href="#!/register" class="btn btn-gold btn-sm px-3">Get Started</a>
+            </div>
+            <div class="d-flex align-items-center gap-3" ng-if="main.isAuthenticated()">
+                <span class="badge rounded-pill px-3 py-2" style="background: rgba(245,239,198,0.16); color: #F5EFC6; border: 1px solid rgba(245,239,198,0.35);">
+                    <i class="bi bi-person-circle me-1" style="color: #A5BCD6;"></i>{{main.currentUser.fullName}}
+                    <span class="opacity-75 ms-1">({{main.currentUser.role}})</span>
+                </span>
+                <button class="btn btn-outline-light btn-sm" ng-click="main.logout()">
+                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Dashboard Shell with Sidebar (Authenticated Dashboard Routes) -->
+<div class="cc-shell" ng-if="main.useSidebarLayout()">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" ng-class="{'show': main.mobileSidebarOpen}" ng-click="main.mobileSidebarOpen = false"></div>
+
+    <!-- Sidebar -->
+    <aside class="cc-sidebar" ng-class="{'open': main.mobileSidebarOpen}">
+        <div class="sidebar-header">
+            <a class="d-flex align-items-center gap-2 text-decoration-none text-white fw-bold fs-5" href="#!/">
+                <span class="brand-badge"><i class="bi bi-mortarboard-fill"></i></span>
+                <span>CampusConnect</span>
+            </a>
+            <button class="btn btn-link text-white d-lg-none p-0" ng-click="main.mobileSidebarOpen = false">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-user-card">
+            <div class="avatar-circle">{{main.currentUser.fullName.charAt(0)}}</div>
+            <div class="overflow-hidden">
+                <div class="fw-semibold text-white text-truncate">{{main.currentUser.fullName}}</div>
+                <div class="small text-white-50 text-truncate">{{main.currentUser.role}}</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">Navigation</div>
+
+            <!-- Student Links -->
+            <a ng-if="main.hasRole('STUDENT')" href="#!/student/dashboard" ng-class="{'active': main.isActive('/student/dashboard')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-speedometer2"></i><span>My Dashboard</span>
+            </a>
+            <a href="#!/events" ng-class="{'active': main.isActive('/events')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-calendar-event"></i><span>Browse Events</span>
+            </a>
+            <a ng-if="main.hasRole('STUDENT')" href="#!/student/registrations" ng-class="{'active': main.isActive('/student/registrations')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-ticket-perforated"></i><span>My Registrations & QR</span>
+            </a>
+            <a ng-if="main.hasRole('STUDENT')" href="#!/feedback" ng-class="{'active': main.isActive('/feedback')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-star-half"></i><span>Event Feedback</span>
+            </a>
+
+            <!-- Organizer Links -->
+            <a ng-if="main.hasRole('ORGANIZER')" href="#!/organizer/dashboard" ng-class="{'active': main.isActive('/organizer/dashboard')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-grid-1x2"></i><span>Organizer Dashboard</span>
+            </a>
+            <a ng-if="main.hasRole('ORGANIZER') || main.hasRole('ADMIN')" href="#!/organizer/events/new" ng-class="{'active': main.isActive('/organizer/events/new')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-plus-circle"></i><span>Create Event</span>
+            </a>
+            <a ng-if="main.hasRole('ORGANIZER') || main.hasRole('ADMIN')" href="#!/organizer/scanner" ng-class="{'active': main.isActive('/organizer/scanner')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-qr-code-scan"></i><span>QR Attendance Scanner</span>
+            </a>
+            <a ng-if="main.hasRole('ORGANIZER')" href="#!/feedback" ng-class="{'active': main.isActive('/feedback')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-chat-square-quote"></i><span>Event Feedback</span>
+            </a>
+
+            <!-- Admin Links -->
+            <a ng-if="main.hasRole('ADMIN')" href="#!/admin/dashboard" ng-class="{'active': main.isActive('/admin/dashboard')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-shield-check"></i><span>Admin Overview</span>
+            </a>
+            <a ng-if="main.hasRole('ADMIN')" href="#!/admin/users" ng-class="{'active': main.isActive('/admin/users')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-people"></i><span>User Management</span>
+            </a>
+            <a ng-if="main.hasRole('ADMIN')" href="#!/admin/categories" ng-class="{'active': main.isActive('/admin/categories')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-tags"></i><span>Categories</span>
+            </a>
+            <a ng-if="main.hasRole('ADMIN')" href="#!/feedback" ng-class="{'active': main.isActive('/feedback')}" ng-click="main.mobileSidebarOpen=false">
+                <i class="bi bi-chat-square-text"></i><span>Feedback Monitor</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#!/" class="btn btn-outline-light btn-sm w-100 mb-2">
+                <i class="bi bi-house me-1"></i>Public Landing
+            </a>
+            <button class="btn btn-danger btn-sm w-100" ng-click="main.logout()">
+                <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="cc-main">
+        <header class="cc-topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-light btn-sm d-lg-none" ng-click="main.mobileSidebarOpen = true">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <h6 class="mb-0 fw-bold" style="color: #F5EFC6;">{{main.getPageTitle()}}</h6>
+                    <small style="color: #A5BCD6;">CampusConnect College Event Management</small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="#!/events" class="btn btn-outline-light btn-sm d-none d-sm-inline-flex align-items-center gap-1">
+                    <i class="bi bi-compass"></i> Explore
+                </a>
+                <a ng-if="main.hasRole('ORGANIZER') || main.hasRole('ADMIN')" href="#!/organizer/scanner" class="btn btn-gold btn-sm">
+                    <i class="bi bi-qr-code-scan me-1"></i>Scan QR
+                </a>
+            </div>
+        </header>
+
+        <main class="cc-content">
+            <div ng-view></div>
+        </main>
+    </div>
+</div>
+
+<!-- Non-Sidebar Route View -->
+<div ng-if="!main.useSidebarLayout()">
+    <div ng-view></div>
+</div>
+
+<!-- Vendor Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<!-- App Scripts -->
+<script src="js/app.js"></script>
+<script src="js/services/api.service.js"></script>
+<script src="js/controllers/main.controller.js"></script>
+<script src="js/controllers/auth.controller.js"></script>
+<script src="js/controllers/events.controller.js"></script>
+<script src="js/controllers/student.controller.js"></script>
+<script src="js/controllers/organizer.controller.js"></script>
+<script src="js/controllers/scanner.controller.js"></script>
+<script src="js/controllers/feedback.controller.js"></script>
+<script src="js/controllers/admin.controller.js"></script>
+</body>
+</html>

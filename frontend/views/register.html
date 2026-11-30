@@ -1,0 +1,79 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="cc-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-navy mb-1">Create Your Account</h3>
+                    <p class="text-muted small">Join CampusConnect as a Student or Event Organizer</p>
+                </div>
+
+                <div class="alert alert-danger py-2 small" ng-if="vm.errorMessage">
+                    <i class="bi bi-exclamation-circle me-1"></i>{{vm.errorMessage}}
+                </div>
+                <div class="alert alert-info py-3 small" ng-if="vm.pendingNotice">
+                    <i class="bi bi-hourglass-split me-1"></i>{{vm.pendingNotice}}
+                    <div class="mt-2"><a href="#!/login" class="btn btn-sm btn-primary">Return to Login</a></div>
+                </div>
+
+                <form name="regForm" ng-submit="vm.register(regForm)" novalidate ng-if="!vm.pendingNotice">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Account Type</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="role" id="roleStudent" ng-model="vm.regForm.role" value="STUDENT">
+                            <label class="btn btn-outline-primary" for="roleStudent"><i class="bi bi-mortarboard me-1"></i>Student</label>
+                            <input type="radio" class="btn-check" name="role" id="roleOrg" ng-model="vm.regForm.role" value="ORGANIZER">
+                            <label class="btn btn-outline-primary" for="roleOrg"><i class="bi bi-megaphone me-1"></i>Club / Organizer</label>
+                        </div>
+                        <small class="text-muted d-block mt-1" ng-if="vm.regForm.role==='ORGANIZER'">
+                            Organizer accounts require Admin approval before publishing events.
+                        </small>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Full Name *</label>
+                            <input type="text" class="form-control" ng-model="vm.regForm.fullName" required minlength="2" placeholder="e.g. Aarav Sharma">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">College Email *</label>
+                            <input type="email" class="form-control" ng-model="vm.regForm.email" required placeholder="name@campusconnect.edu">
+                        </div>
+                        <div class="col-md-6" ng-if="vm.regForm.role==='STUDENT'">
+                            <label class="form-label fw-semibold small">Student Roll / ID *</label>
+                            <input type="text" class="form-control" ng-model="vm.regForm.studentId" ng-required="vm.regForm.role==='STUDENT'" placeholder="e.g. CS2026045">
+                        </div>
+                        <div class="col-md-6" ng-if="vm.regForm.role==='ORGANIZER'">
+                            <label class="form-label fw-semibold small">Club / Organization Name *</label>
+                            <input type="text" class="form-control" ng-model="vm.regForm.organizationName" ng-required="vm.regForm.role==='ORGANIZER'" placeholder="e.g. Robotics Society">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Department</label>
+                            <input type="text" class="form-control" ng-model="vm.regForm.department" placeholder="Computer Science">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Phone Number</label>
+                            <input type="text" class="form-control" ng-model="vm.regForm.phone" placeholder="9876543210">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Password *</label>
+                            <input type="password" class="form-control" ng-model="vm.regForm.password" required minlength="6" placeholder="Min 6 characters">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Confirm Password *</label>
+                            <input type="password" class="form-control" ng-model="vm.regForm.confirmPassword" required placeholder="Re-enter password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient btn-lg w-100 mt-4" ng-disabled="vm.loading">
+                        <span ng-if="vm.loading" class="spinner-border spinner-border-sm me-2"></span>
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="text-center mt-4 small">
+                    Already registered? <a href="#!/login" class="fw-semibold text-decoration-none">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

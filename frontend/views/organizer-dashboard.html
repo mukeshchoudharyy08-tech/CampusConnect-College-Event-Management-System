@@ -1,0 +1,153 @@
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+
+<div ng-if="!vm.loading && vm.data">
+    <!-- KPI Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-calendar-event"></i></div>
+                <div>
+                    <div class="fs-3 fw-bold text-navy">{{vm.data.totalEventsCreated}}</div>
+                    <div class="small text-muted">Events Created</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-people"></i></div>
+                <div>
+                    <div class="fs-3 fw-bold text-navy">{{vm.data.totalRegistrations}}</div>
+                    <div class="small text-muted">Total Registrations</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-qr-code-scan"></i></div>
+                <div>
+                    <div class="fs-3 fw-bold text-navy">{{vm.data.totalAttendees}}</div>
+                    <div class="small text-muted">Total Attendees</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-graph-up-arrow"></i></div>
+                <div>
+                    <div class="fs-3 fw-bold text-navy">{{vm.data.attendancePercentage}}%</div>
+                    <div class="small text-muted">Attendance Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Event-wise Chart -->
+        <div class="col-lg-7">
+            <div class="cc-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-navy mb-0">Event-Wise Registrations &amp; Attendance</h5>
+                    <a href="#!/organizer/events/new" class="btn btn-gradient btn-sm">
+                        <i class="bi bi-plus-lg me-1"></i>New Event
+                    </a>
+                </div>
+                <div style="height: 280px;" ng-if="vm.data.eventWiseAnalytics.length">
+                    <canvas id="organizerEventChart"></canvas>
+                </div>
+                <div ng-if="!vm.data.eventWiseAnalytics.length" class="text-center py-5 text-muted">
+                    Create your first event to view analytics.
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Registrations -->
+        <div class="col-lg-5">
+            <div class="cc-card p-4 h-100">
+                <h5 class="fw-bold text-navy mb-3">Recent Registrations</h5>
+                <div ng-if="!vm.data.recentRegistrations.length" class="text-muted small py-4 text-center">
+                    No student registrations yet.
+                </div>
+                <div class="d-flex flex-column gap-2" ng-if="vm.data.recentRegistrations.length">
+                    <div class="p-2 px-3 rounded-3 bg-light border d-flex justify-content-between align-items-center"
+                         ng-repeat="r in vm.data.recentRegistrations | limitTo:6">
+                        <div class="overflow-hidden me-2">
+                            <div class="fw-semibold text-navy text-truncate">{{r.studentName}}</div>
+                            <small class="text-muted text-truncate d-block">{{r.eventTitle}}</small>
+                        </div>
+                        <span class="badge" ng-class="r.attended ? 'bg-success' : 'bg-primary-subtle text-primary'">
+                            {{r.attended ? 'PRESENT' : 'REGISTERED'}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Organizer Events Table -->
+    <div class="cc-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold text-navy mb-0">Manage My Events</h5>
+            <a href="#!/organizer/scanner" class="btn btn-outline-navy btn-sm">
+                <i class="bi bi-qr-code-scan me-1"></i>Open QR Scanner
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Registrations</th>
+                        <th>Attendance</th>
+                        <th>Rating</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="ev in vm.data.eventWiseAnalytics">
+                        <td>
+                            <a href="#!/events/{{ev.eventId}}" class="fw-semibold text-navy text-decoration-none">{{ev.title}}</a>
+                            <div class="small text-muted">{{ev.categoryName}}</div>
+                        </td>
+                        <td class="small">{{ev.eventDate}}</td>
+                        <td>
+                            <span class="badge"
+                                  ng-class="{'bg-success': ev.status==='PUBLISHED', 'bg-secondary': ev.status==='COMPLETED', 'bg-warning text-dark': ev.status==='DRAFT', 'bg-danger': ev.status==='CANCELLED'}">
+                                {{ev.status}}
+                            </span>
+                        </td>
+                        <td>{{ev.registrations}} / {{ev.capacity}}</td>
+                        <td>{{ev.attendees}} ({{ev.attendancePercentage}}%)</td>
+                        <td>
+                            <span ng-if="ev.averageRating > 0"><i class="bi bi-star-fill text-warning me-1"></i>{{ev.averageRating}}</span>
+                            <span ng-if="!ev.averageRating" class="text-muted small">-</span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a href="#!/organizer/events/{{ev.eventId}}/participants" class="btn btn-light btn-sm border" title="Participants">
+                                <i class="bi bi-people"></i>
+                            </a>
+                            <a href="#!/organizer/events/{{ev.eventId}}/edit" class="btn btn-light btn-sm border" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <button ng-if="ev.status==='DRAFT'" class="btn btn-outline-success btn-sm"
+                                    ng-click="vm.markStatus(ev.eventId, 'PUBLISHED')" title="Publish">
+                                Publish
+                            </button>
+                            <button ng-if="ev.status==='PUBLISHED'" class="btn btn-outline-secondary btn-sm"
+                                    ng-click="vm.markStatus(ev.eventId, 'COMPLETED')" title="Mark Completed">
+                                Complete
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" ng-click="vm.deleteEvent({id: ev.eventId, title: ev.title})" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr ng-if="!vm.data.eventWiseAnalytics.length">
+                        <td colspan="7" class="text-center text-muted py-4">No events created yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

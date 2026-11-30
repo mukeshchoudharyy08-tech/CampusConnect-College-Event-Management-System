@@ -1,0 +1,79 @@
+<div class="mb-3">
+    <a href="#!/organizer/dashboard" class="btn btn-light btn-sm border"><i class="bi bi-arrow-left me-1"></i>Back to Dashboard</a>
+</div>
+
+<div ng-if="vm.loading" class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+
+<div class="cc-card p-4 p-md-5" ng-if="!vm.loading">
+    <h4 class="fw-bold text-navy mb-1">{{vm.isEdit ? 'Edit Event' : 'Create & Publish Event'}}</h4>
+    <p class="text-muted small mb-4">Configure event schedule, venue, capacity, and registration deadline</p>
+
+    <div class="alert alert-danger py-2 small" ng-if="vm.errorMessage">{{vm.errorMessage}}</div>
+
+    <form name="eventForm" ng-submit="vm.save(eventForm)" novalidate>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label class="form-label fw-semibold small">Event Title *</label>
+                <input type="text" class="form-control" ng-model="vm.form.title" required minlength="3" placeholder="e.g. AI Innovation Summit 2026">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">Category *</label>
+                <select class="form-select" ng-model="vm.form.categoryId" ng-options="c.id as c.name for c in vm.categories" required></select>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label fw-semibold small">Description *</label>
+                <textarea class="form-control" rows="4" ng-model="vm.form.description" required minlength="10"
+                          placeholder="Describe the agenda, speakers, rules, and takeaways..."></textarea>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold small">Venue *</label>
+                <input type="text" class="form-control" ng-model="vm.form.venue" required placeholder="e.g. Main Auditorium, Block A">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold small">Banner Image URL (optional)</label>
+                <input type="url" class="form-control" ng-model="vm.form.bannerUrl" placeholder="https://... (auto-assigned if blank)">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">Event Date *</label>
+                <input type="date" class="form-control" ng-model="vm.form.eventDate" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">Start Time *</label>
+                <input type="time" class="form-control" ng-model="vm.form.startTime" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">End Time *</label>
+                <input type="time" class="form-control" ng-model="vm.form.endTime" required>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">Max Participant Capacity *</label>
+                <input type="number" class="form-control" ng-model="vm.form.maxCapacity" required min="1" max="10000">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">Registration Deadline *</label>
+                <input type="datetime-local" class="form-control" ng-model="vm.form.registrationDeadline" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">Event Status *</label>
+                <select class="form-select" ng-model="vm.form.status" required>
+                    <option value="PUBLISHED">PUBLISHED (Open)</option>
+                    <option value="DRAFT">DRAFT (Hidden)</option>
+                    <option value="COMPLETED">COMPLETED</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-gradient px-4" ng-disabled="vm.saving">
+                <span ng-if="vm.saving" class="spinner-border spinner-border-sm me-2"></span>
+                {{vm.isEdit ? 'Save Changes' : 'Save & Publish Event'}}
+            </button>
+            <a href="#!/organizer/dashboard" class="btn btn-light border px-4">Cancel</a>
+        </div>
+    </form>
+</div>
